@@ -337,6 +337,20 @@
         line-height: 1.45;
       }
 
+      &--takeaways {
+        padding: 16px 20px;
+        color: var(--text-mid);
+
+        ul {
+          margin: 8px 0 0;
+          padding-left: 1.25em;
+        }
+
+        li:last-child {
+          margin-bottom: 0;
+        }
+      }
+
       @media only screen and (max-width: $mobile) {
         &__row {
           grid-template-columns: 1fr;
