@@ -11,6 +11,12 @@ page_cover: '/images/header/about_cover.jpg'
 <h2>Education</h2>
 <dl class="cv-grid">
 
+<dt>2026</dt>
+<dd>
+<strong>New York University</strong>, <a href="https://engineering.nyu.edu/academics/programs/electrical-engineering-phd" target="_blank">Tandon School of Engineering</a>, <a href="https://saiqianzhang.com/Lab/" target="_blank">SAI Lab</a><br>
+<em>Ph.D. in Electrical Engineering (AI Efficiency and Systems), Drop out</em>
+</dd>
+
 <dt>Sep 2024 – May 2026</dt>
 <dd>
 <strong>New York University</strong>, <a href="https://cs.nyu.edu/home/index.html" target="_blank">Courant Institute of Mathematical Sciences</a><br>
@@ -58,7 +64,7 @@ China Agricultural University, China<br>
 <dt data-start="2026-07">Jul 2026 – Now</dt>
 <dd>
 <strong>Machine Learning Research Engineer</strong><br>
-<a href="https://www.cerebras.ai/" target="_blank">Cerebras Systems</a>, Internship, Canada<br>
+<a href="https://www.cerebras.ai/" target="_blank">Cerebras Systems</a>, Internship, <strong>Sunnyvale</strong>, USA<br>
 </dd>
 
 <dt data-start="2023-08" data-end="2024-07">Aug 2023 – Jul 2024</dt>
@@ -91,6 +97,11 @@ Chinese Academy of Sciences, Internship, China<br>
 <dt>Apr 2026</dt>
 <dd>
 <a href="https://cims.nyu.edu/dynamic/academics/student_recognition/" target="_blank"><strong>Suzanne McIntosh Master's Research Fellowship</strong></a>, Courant Institute of Mathematical Sciences, New York University<br>
+</dd>
+
+<dt>Feb 2026</dt>
+<dd>
+<a href="https://engineering.nyu.edu/research/office-research/phd-student-funding" target="_blank"><strong>School of Engineering (SoE) PhD Fellowship</strong></a>, NYU Tandon School of Engineering<br>
 </dd>
 
 <dt>Feb 2024</dt>
