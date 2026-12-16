@@ -64,7 +64,7 @@ China Agricultural University, China<br>
 <dt data-start="2026-07">Jul 2026 – Now</dt>
 <dd>
 <strong>Machine Learning Research Engineer</strong><br>
-<a href="https://www.cerebras.ai/" target="_blank">Cerebras Systems</a>, Internship, <strong>Sunnyvale</strong>, USA<br>
+<a href="https://www.cerebras.ai/" target="_blank">Cerebras Systems</a>, Internship, Sunnyvale, USA<br>
 </dd>
 
 <dt data-start="2023-08" data-end="2024-07">Aug 2023 – Jul 2024</dt>
