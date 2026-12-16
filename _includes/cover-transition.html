@@ -1,84 +1,37 @@
 <script>
   (function () {
     const cover = document.querySelector('.global-cover img');
-    if (!cover || !cover.decode) return;
-    const key = 'nav-cover';
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let previous;
-    try {
-      previous = JSON.parse(sessionStorage.getItem(key));
-      sessionStorage.removeItem(key);
-    } catch (_) { return; }
+    if (!cover || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    // Warm only the image the visitor is pointing at or focusing.
+    // Start fetching on intent without delaying or intercepting navigation.
     let next;
-    function prepare(link) {
-      if (!next || next.getAttribute('src') !== link.dataset.cover) {
-        next = new Image();
-        next.alt = '';
-        next.src = link.dataset.cover;
-      }
-      return next;
-    }
     function warm(event) {
       const link = event.target.closest('.nav__link[data-cover]');
-      if (link && !reduced.matches && link.href !== location.href) prepare(link);
+      if (!link || link.href === location.href || next?.getAttribute('src') === link.dataset.cover ||
+          navigator.connection?.saveData) return;
+      next = new Image();
+      next.src = link.dataset.cover;
+      next.decode?.().catch(() => {});
     }
     document.addEventListener('pointerover', warm);
     document.addEventListener('focusin', warm);
 
-    let cancel;
-    document.addEventListener('click', function (event) {
-      const link = event.target.closest('.nav__link');
-      if (!link || event.defaultPrevented || event.button || event.ctrlKey ||
-          event.metaKey || event.shiftKey || event.altKey) return;
-      if (cancel) cancel();
-      if (!link.dataset.cover || reduced.matches || link.href === location.href ||
-          link.origin !== location.origin || link.target || link.hasAttribute('download')) return;
-
-      event.preventDefault();
-      const image = prepare(link);
-      let timer = setTimeout(navigate, 450);
-      function reset() {
-        clearTimeout(timer);
-        image.onanimationend = image.onanimationcancel = null;
-        image.remove();
-        cancel = null;
+    // Keep the outgoing snapshot intact while the incoming image decodes.
+    window.addEventListener('pagereveal', function (event) {
+      if (!event.viewTransition || !cover.decode) return;
+      const root = document.documentElement;
+      root.classList.add('cover-pending');
+      function release() {
+        clearTimeout(timeout);
+        root.classList.remove('cover-pending');
       }
-      function navigate() {
-        if (cancel !== reset) return;
-        reset();
-        location.assign(link.href);
-      }
-      cancel = reset;
-      image.decode().then(function () {
-        if (cancel !== reset) return;
-        clearTimeout(timer);
-        timer = setTimeout(navigate, 500);
-        document.querySelector('.cover-previous')?.remove();
-        image.className = 'cover-next';
-        cover.after(image);
-        image.onanimationend = function () {
-          if (cancel !== reset) return;
-          clearTimeout(timer);
-          try {
-            sessionStorage.setItem(key, JSON.stringify({ to: link.href, src: cover.src }));
-          } catch (_) {}
-          location.assign(link.href);
-        };
-        image.onanimationcancel = navigate;
-      }, navigate);
+      // Never start a dissolve into an empty cover on a stalled connection.
+      const timeout = setTimeout(function () {
+        event.viewTransition.skipTransition();
+        release();
+      }, 1200);
+      cover.decode().then(release, release);
+      event.viewTransition.finished.then(release, release);
     });
-    window.addEventListener('pagehide', function () { if (cancel) cancel(); });
-
-    // Continue from the same blend on the destination's first frame.
-    if (!previous || previous.to !== location.href || previous.src === cover.src ||
-        reduced.matches) return;
-    const overlay = new Image();
-    overlay.alt = '';
-    overlay.className = 'cover-previous';
-    overlay.src = previous.src;
-    overlay.onanimationend = overlay.onanimationcancel = () => overlay.remove();
-    cover.after(overlay);
   })();
 </script>

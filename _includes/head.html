@@ -2,6 +2,11 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.page_cover %}
+    <link rel="preload" as="image" href="{{ page.page_cover | relative_url }}" fetchpriority="high">
+  {% elsif page.url == '/' and site.data.settings.global_cover.enable %}
+    <link rel="preload" as="image" href="{{ site.data.settings.global_cover.homepage_image | relative_url }}" fetchpriority="high">
+  {% endif %}
 
   <title>{% if page.title %}{{ page.title }}{% else %}{{ site.data.settings.title }}{% endif %}</title>
   <meta name='description' content='{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.data.settings.description }}{% endif %}'>
@@ -29,6 +34,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons/css/academicons.min.css">
 
   <style>
+  {% if page.page_cover or page.url == '/' %}
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  {% endif %}
   {% capture include_to_scssify %}
     {% include main.scss %}
   {% endcapture %}

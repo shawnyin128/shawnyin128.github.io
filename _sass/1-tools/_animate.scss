@@ -1,51 +1,57 @@
 /* Animate */
 $entry-duration: .52s;
-$cover-blend: .35;
+$cover-lead: .1s;
 
 .animate {
   animation: animateElement $entry-duration ease;
 
   @keyframes animateElement {
-    0% {
-      transform: translate(0px, 40px);
-    }
-    100% {
-      transform: translate(0px, 0px);
-    }
+    from { transform: translateY(40px); }
+    to { transform: translateY(0); }
   }
 }
 
-.global-cover .cover-next,
-.global-cover .cover-previous {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .global-cover { view-transition-name: cover; }
+  .theme-switch { view-transition-name: theme-switch; }
 
-.global-cover .cover-next {
-  animation: startCover .18s ease-in both;
-}
+  // Fade only the outgoing snapshots, keeping the new page fully opaque below.
+  ::view-transition-group(*) { animation: none; }
+  ::view-transition-new(*), ::view-transition-old(*) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
 
-.global-cover .cover-previous {
-  animation: finishCover $entry-duration ease-out both;
-}
+  ::view-transition-old(cover), ::view-transition-old(root) {
+    z-index: 1;
+    animation: dissolve ($entry-duration + $cover-lead) ease-in-out both;
+  }
 
-@keyframes startCover {
-  from { opacity: 0; }
-  to { opacity: $cover-blend; }
-}
+  ::view-transition-old(root) {
+    animation-duration: .2s;
+    animation-delay: $cover-lead;
+  }
 
-@keyframes finishCover {
-  from { opacity: 1 - $cover-blend; }
-  to { opacity: 0; }
+  ::view-transition-group(theme-switch) { z-index: 2; }
+  ::view-transition-old(theme-switch) { display: none; }
+
+  :root:active-view-transition .animate {
+    animation-delay: $cover-lead;
+    animation-fill-mode: backwards;
+  }
+
+  :root.cover-pending::view-transition-old(cover),
+  :root.cover-pending::view-transition-old(root),
+  .cover-pending .animate {
+    animation-play-state: paused;
+  }
+
+  @keyframes dissolve {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate, .global-cover .cover-previous, .global-cover .cover-next {
-    animation: none;
-  }
-
-  .global-cover .cover-previous {
-    display: none;
-  }
+  .animate { animation: none; }
 }
