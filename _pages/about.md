@@ -14,7 +14,8 @@ page_cover: '/images/header/about_cover.jpg'
 <dt>2026</dt>
 <dd>
 <strong>New York University</strong>, <a href="https://engineering.nyu.edu/academics/programs/electrical-engineering-phd" target="_blank">Tandon School of Engineering</a>, <a href="https://saiqianzhang.com/Lab/" target="_blank">SAI Lab</a><br>
-<em>Ph.D. in Electrical and Computer Engineering, Drop out</em>
+<em>Ph.D. in Electrical and Computer Engineering, Drop out</em><br>
+Research Agenda: AI Efficiency and AI Systems
 </dd>
 
 <dt>Sep 2024 – May 2026</dt>
