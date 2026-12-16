@@ -1,6 +1,9 @@
 /* Animate */
+$entry-duration: .52s;
+$cover-blend: .35;
+
 .animate {
-  animation: animateElement .7s ease;
+  animation: animateElement $entry-duration ease;
 
   @keyframes animateElement {
     0% {
@@ -9,5 +12,40 @@
     100% {
       transform: translate(0px, 0px);
     }
+  }
+}
+
+.global-cover .cover-next,
+.global-cover .cover-previous {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.global-cover .cover-next {
+  animation: startCover .18s ease-in both;
+}
+
+.global-cover .cover-previous {
+  animation: finishCover $entry-duration ease-out both;
+}
+
+@keyframes startCover {
+  from { opacity: 0; }
+  to { opacity: $cover-blend; }
+}
+
+@keyframes finishCover {
+  from { opacity: 1 - $cover-blend; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate, .global-cover .cover-previous, .global-cover .cover-next {
+    animation: none;
+  }
+
+  .global-cover .cover-previous {
+    display: none;
   }
 }

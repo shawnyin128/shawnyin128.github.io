@@ -26,13 +26,14 @@
 
   {% if site.data.settings.global_cover.enable == true and site.data.settings.global_cover.homepage_image and page.url == '/' %}
   <div class="global-cover">
-    <img src="{{ site.data.settings.global_cover.homepage_image | relative_url }}" alt="{{ site.data.settings.title }}">
+    <img src="{{ site.data.settings.global_cover.homepage_image | relative_url }}" alt="{{ site.data.settings.title }}" fetchpriority="high">
   </div>
   {% elsif page.page_cover %}
   <div class="global-cover">
-    <img src="{{ page.page_cover | relative_url }}" alt="{{ page.title }}">
+    <img src="{{ page.page_cover | relative_url }}" alt="{{ page.title }}" fetchpriority="high">
   </div>
   {% endif %}
+  {% include cover-transition.html %}
 
   <div class="global-content">
 

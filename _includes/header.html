@@ -9,11 +9,17 @@
             {% assign is_active = false %}
             {% if item.url == '/' %}
               {% if page.url == '/' %}{% assign is_active = true %}{% endif %}
+              {% assign menu_cover = site.data.settings.global_cover.homepage_image %}
             {% else %}
               {% if page.url contains item.url %}{% assign is_active = true %}{% endif %}
+              {% assign menu_page = site.pages | where: "url", item.url | first %}
+              {% unless menu_page %}
+                {% assign menu_page = site.html_pages | where: "url", item.url | first %}
+              {% endunless %}
+              {% assign menu_cover = menu_page.page_cover %}
             {% endif %}
             <li class="nav__item">
-              <a href="{{ item.url | relative_url }}" class="nav__link{% if is_active %} active-link{% endif %}">{{ item.title }}</a>
+              <a href="{{ item.url | relative_url }}" {% if menu_cover %}data-cover="{{ menu_cover | relative_url }}" {% endif %}class="nav__link{% if is_active %} active-link{% endif %}">{{ item.title }}</a>
             </li>
             {% endfor %}
           </ul>
