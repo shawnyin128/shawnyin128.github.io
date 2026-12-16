@@ -14,26 +14,26 @@ page_cover: '/images/header/about_cover.jpg'
 <dt>2026</dt>
 <dd>
 <span class="cv-heading"><strong>New York University</strong>, <a href="https://engineering.nyu.edu/academics/programs/electrical-engineering-phd" target="_blank">Tandon School of Engineering</a>, <a href="https://saiqianzhang.com/Lab/" target="_blank">SAI Lab</a></span>
-Ph.D. in Electrical and Computer Engineering, Drop out<br>
+<em>Ph.D. in Electrical and Computer Engineering, Drop out</em><br>
 Research Agenda: AI Efficiency and AI Systems
 </dd>
 
 <dt>Sep 2024 – May 2026</dt>
 <dd>
 <span class="cv-heading"><strong>New York University</strong>, <a href="https://cs.nyu.edu/home/index.html" target="_blank">Courant Institute of Mathematical Sciences</a></span>
-M.S. in Computer Science (Artificial Intelligence Concentration)
+<em>M.S. in Computer Science (Artificial Intelligence Concentration)</em>
 </dd>
 
 <dt>Sep 2021 – May 2023</dt>
 <dd>
 <span class="cv-heading"><strong>New York University</strong>, <a href="https://engineering.nyu.edu/academics/departments/finance-and-risk-engineering" target="_blank">Tandon School of Engineering</a></span>
-M.S. in Financial Engineering (Fintech Software Focus)
+<em>M.S. in Financial Engineering (Fintech Software Focus)</em>
 </dd>
 
 <dt>Sep 2016 – May 2020</dt>
 <dd>
 <span class="cv-heading"><strong>China Agricultural University</strong>, <a href="https://www.ucdenver.edu/offices/international-affairs/partners/international-college-beijing" target="_blank">International College Beijing</a></span>
-B.A. in Economics, Minor in Mathematics<br>
+<em>B.A. in Economics, Minor in Mathematics</em><br>
 Joint Program with University of Colorado, Denver<br>
 Degree Honor with Distinction, Major Honor with Cum Laude
 </dd>
