@@ -1,57 +1,16 @@
 /* Animate */
-$entry-duration: .52s;
-$cover-lead: .1s;
-
 .animate {
-  animation: animateElement $entry-duration ease;
+  animation: animateElement .7s ease;
 
   @keyframes animateElement {
-    from { transform: translateY(40px); }
-    to { transform: translateY(0); }
+    0% {
+      transform: translate(0px, 40px);
+    }
+    100% {
+      transform: translate(0px, 0px);
+    }
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .global-cover { view-transition-name: cover; }
-  .theme-switch { view-transition-name: theme-switch; }
-
-  // Fade only the outgoing snapshots, keeping the new page fully opaque below.
-  ::view-transition-group(*) { animation: none; }
-  ::view-transition-new(*), ::view-transition-old(*) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-old(cover), ::view-transition-old(root) {
-    z-index: 1;
-    animation: dissolve ($entry-duration + $cover-lead) ease-in-out both;
-  }
-
-  ::view-transition-old(root) {
-    animation-duration: .2s;
-    animation-delay: $cover-lead;
-  }
-
-  ::view-transition-group(theme-switch) { z-index: 2; }
-  ::view-transition-old(theme-switch) { display: none; }
-
-  :root:active-view-transition .animate {
-    animation-delay: $cover-lead;
-    animation-fill-mode: backwards;
-  }
-
-  :root.cover-pending::view-transition-old(cover),
-  :root.cover-pending::view-transition-old(root),
-  .cover-pending .animate {
-    animation-play-state: paused;
-  }
-
-  @keyframes dissolve {
-    from { opacity: 1; }
-    to { opacity: 0; }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate { animation: none; }
 }
