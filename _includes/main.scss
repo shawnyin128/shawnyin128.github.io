@@ -139,6 +139,12 @@
 }
 .cv-grid dd {
   margin: 0;
+  font-style: italic;
+}
+// Only the entry heading stays upright, even when it wraps on mobile.
+.cv-grid .cv-heading {
+  display: block;
+  font-style: normal;
 }
 @media (max-width: 640px) {
   .cv-grid { grid-template-columns: 1fr; }
